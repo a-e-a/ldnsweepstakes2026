@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Octopus Energy World Cup 2026 Sweepstakes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --octo-space-bg: #090714;
+            --octo-stadium: #100d23;
+            --octo-pink: #ff0066;
+            --octo-pink-hover: #ff3385;
+            --card-bg: #1a1635;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-purple: #2e2854;
+            --group-bg: #2a234e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--octo-space-bg);
+            color: var(--text-light);
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--octo-stadium), #1e1145);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 4px solid var(--octo-pink);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Fixed Navigation / Filter Bar */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(16, 13, 35, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-purple);
+        }
+
+        .nav-btn {
+            background-color: #221c47;
+            color: var(--text-light);
+            border: 1px solid var(--border-purple);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600; /* Montserrat Semi-Bold */
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #2f2763;
+            border-color: var(--octo-pink);
+        }
+
+        .nav-btn.active {
+            background-color: var(--octo-pink);
+            color: white;
+            border-color: var(--octo-pink);
+            box-shadow: 0 4px 12px rgba(255, 0, 102, 0.3);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .person-section {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-purple);
+        }
+
+        .person-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .teams-badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-purple);
+        }
+
+        .team-badge {
+            background-color: var(--octo-stadium);
+            color: white;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid var(--border-purple);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fixture-list {
+            list-style: none;
+        }
+
+        .fixture-item {
+            display: flex;
+            flex-direction: column;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-purple);
+        }
+
+        .fixture-item:last-child {
+            border-bottom: none;
+        }
+
+        .fixture-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .fixture-teams {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .vs-tag {
+            color: var(--octo-pink);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .group-tag {
+            background-color: var(--group-bg);
+            color: #d1d5db;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .today-badge {
+            background-color: rgba(255, 0, 102, 0.15);
+            color: var(--octo-pink);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            animation: pulse 2s infinite;
+            border: 1px solid var(--octo-pink);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        @media (min-width: 650px) {
+            .fixture-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .fixture-meta {
+                flex-direction: row-reverse;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐙 LONDON CREDIT WORLD CUP SWEEPSTAKES 2026</h1>
+        <p>World Cup 2026 Sweepstakes Tracker • UK Time (BST)</p>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="filterSelection('all')">Show All</button>
+        <button class="nav-btn" onclick="filterSelection('aaqib_hussain')">Aaqib Hussain</button>
+        <button class="nav-btn" onclick="filterSelection('aaron_ames')">Aaron Ames</button>
+        <button class="nav-btn" onclick="filterSelection('alex_bacon')">Alex Bacon</button>
+        <button class="nav-btn" onclick="filterSelection('anita_quest-powell')">Anita Quest-Powell</button>
+        <button class="nav-btn" onclick="filterSelection('anne_folan')">Anne Folan</button>
+        <button class="nav-btn" onclick="filterSelection('chris_amey')">Chris Amey</button>
+        <button class="nav-btn" onclick="filterSelection('deji_odulana')">Deji Odulana</button>
+        <button class="nav-btn" onclick="filterSelection('denise_campbell')">Denise Campbell</button>
+        <button class="nav-btn" onclick="filterSelection('dharmesh_odedra')">Dharmesh Odedra</button>
+        <button class="nav-btn" onclick="filterSelection('dilewar_ali')">Dilewar Ali</button>
+        <button class="nav-btn" onclick="filterSelection('emer_dolan')">Emer Dolan</button>
+        <button class="nav-btn" onclick="filterSelection('harry_gardner')">Harry gardner</button>
+        <button class="nav-btn" onclick="filterSelection('jess_carpenter')">Jess Carpenter</button>
+        <button class="nav-btn" onclick="filterSelection('kirsty_mcguinness')">Kirsty Mcguinness</button>
+        <button class="nav-btn" onclick="filterSelection('leigh_wright')">Leigh Wright</button>
+        <button class="nav-btn" onclick="filterSelection('lola_nastri')">Lola Nastri</button>
+        <button class="nav-btn" onclick="filterSelection('megan_cetera')">Megan Cetera</button>
+        <button class="nav-btn" onclick="filterSelection('nadine_eggleton')">Nadine Eggleton</button>
+        <button class="nav-btn" onclick="filterSelection('neenu_aruldas')">Neenu Aruldas</button>
+        <button class="nav-btn" onclick="filterSelection('nia_seenan')">Nia Seenan</button>
+        <button class="nav-btn" onclick="filterSelection('ren_patel')">Ren Patel</button>
+        <button class="nav-btn" onclick="filterSelection('sara_chipperton')">Sara Chipperton</button>
+        <button class="nav-btn" onclick="filterSelection('tui_pirie')">Tui Pirie</button>
+        <button class="nav-btn" onclick="filterSelection('will_marshall')">Will Marshall</button>
+        <button class="nav-btn" onclick="filterSelection('zara_ahmed')">Zara Ahmed</button>
+    </div>
+
+    <div class="container">
+
+        <section id="aaqib_hussain" class="person-section">
+            <h2 class="person-name">Aaqib Hussain</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇨🇭 Switzerland</span>
+                <span class="team-badge">🇺🇿 Uzbekistan</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇶🇦 Qatar vs 🇨🇭 Switzerland <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Sat 13 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇿 Uzbekistan vs 🇨🇴 Colombia <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Thu 18 June @ 02:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇭 Switzerland vs 🇧🇦 Bosnia and Herzegovina <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Thu 18 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇹 Portugal vs 🇺🇿 Uzbekistan <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Tue 23 June @ 17:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇭 Switzerland vs 🇨🇦 Canada <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span>Wed 24 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇩 DR Congo vs 🇺🇿 Uzbekistan <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Sun 28 June @ 00:30</span><span class="group-tag">Group K</span></div></li>
+            </ul>
+        </section>
+
+        <section id="aaron_ames" class="person-section">
+            <h2 class="person-name">Aaron Ames</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇦🇷 Argentina</span>
+                <span class="team-badge">🇨🇴 Colombia</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇦🇷 Argentina vs 🇩🇿 Algeria <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Wed 17 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇿 Uzbekistan vs 🇨🇴 Colombia <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Thu 18 June @ 02:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇷 Argentina vs 🇦🇹 Austria <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Mon 22 June @ 18:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇴 Colombia vs 🇨🇩 DR Congo <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Wed 24 June @ 03:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇴 Colombia vs 🇵🇹 Portugal <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Sun 28 June @ 00:30</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇯🇴 Jordan vs 🇦🇷 Argentina <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Sun 28 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+            </ul>
+        </section>
+
+        <section id="alex_bacon" class="person-section">
+            <h2 class="person-name">Alex Bacon</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇨🇮 Cote d'ivoire</span>
+                <span class="team-badge">🇺🇾 Uruguay</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇨🇮 Cote d'ivoire vs 🇪🇨 Ecuador <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Mon 15 June @ 00:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇦 Saudi Arabia vs 🇺🇾 Uruguay <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Mon 15 June @ 23:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇩🇪 Germany vs 🇨🇮 Cote d'ivoire <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Sat 20 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇾 Uruguay vs 🇨🇻 Cape Verde <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Sun 21 June @ 23:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇼 Curacao vs 🇨🇮 Cote d'ivoire <span class="vs-tag">(Leigh Wright)</span></div><div class="fixture-meta"><span>Thu 25 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇾 Uruguay vs 🇪🇸 Spain <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Sat 27 June @ 01:00</span><span class="group-tag">Group H</span></div></li>
+            </ul>
+        </section>
+
+        <section id="anita_quest-powell" class="person-section">
+            <h2 class="person-name">Anita Quest-Powell</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇮🇶 Iraq</span>
+                <span class="team-badge">🇦🇺 Australia</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇦🇺 Australia vs 🇹🇷 Turkey <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span>Sun 14 June @ 05:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇮🇶 Iraq vs 🇳🇴 Norway <span class="vs-tag">(Zara Ahmed)</span></div><div class="fixture-meta"><span>Tue 16 June @ 23:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇸 USA vs 🇦🇺 Australia <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Fri 19 June @ 20:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇫🇷 France vs 🇮🇶 Iraq <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Mon 22 June @ 22:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇾 Paraguay vs 🇦🇺 Australia <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Fri 26 June @ 03:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇳 Senegal vs 🇮🇶 Iraq <span class="vs-tag">(Zara Ahmed)</span></div><div class="fixture-meta"><span>Fri 26 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+            </ul>
+        </section>
+
+        <section id="anne_folan" class="person-section">
+            <h2 class="person-name">Anne Folan</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇨🇩 DR Congo</span>
+                <span class="team-badge">🇵🇾 Paraguay</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇺🇸 USA vs 🇵🇾 Paraguay <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Sat 13 June @ 02:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇹 Portugal vs 🇨🇩 DR Congo <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Wed 17 June @ 17:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇷 Turkey vs 🇵🇾 Paraguay <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span>Sat 20 June @ 05:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇴 Colombia vs 🇨🇩 DR Congo <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Wed 24 June @ 03:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇾 Paraguay vs 🇦🇺 Australia <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Fri 26 June @ 03:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇩 DR Congo vs 🇺🇿 Uzbekistan <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Sun 28 June @ 00:30</span><span class="group-tag">Group K</span></div></li>
+            </ul>
+        </section>
+
+        <section id="chris_amey" class="person-section">
+            <h2 class="person-name">Chris Amey</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇺🇸 USA</span>
+                <span class="team-badge">🇪🇸 Spain</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇺🇸 USA vs 🇵🇾 Paraguay <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Sat 13 June @ 02:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇸 Spain vs 🇨🇻 Cape Verde <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Mon 15 June @ 17:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇸 USA vs 🇦🇺 Australia <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Fri 19 June @ 20:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇸 Spain vs 🇸🇦 Saudi Arabia <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Sun 21 June @ 17:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇷 Turkey vs 🇺🇸 USA <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span>Fri 26 June @ 03:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇾 Uruguay vs 🇪🇸 Spain <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Sat 27 June @ 01:00</span><span class="group-tag">Group H</span></div></li>
+            </ul>
+        </section>
+
+        <section id="deji_odulana" class="person-section">
+            <h2 class="person-name">Deji Odulana</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇸🇪 Sweden</span>
+                <span class="team-badge">🇨🇿 Czechia</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇰🇷 South Korea vs 🇨🇿 Czechia <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Fri 12 June @ 03:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇪 Sweden vs 🇹🇳 Tunisia <span class="vs-tag">(Ren Patel)</span></div><div class="fixture-meta"><span>Mon 15 June @ 03:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇿 Czechia vs 🇿🇦 South Africa <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span>Thu 18 June @ 17:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇱 Netherlands vs 🇸🇪 Sweden <span class="vs-tag">(Ren Patel)</span></div><div class="fixture-meta"><span>Sat 20 June @ 18:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇿 Czechia vs 🇲🇽 Mexico <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span>Thu 25 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">            🇯🇵 Japan vs 🇸🇪 Sweden <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Fri 26 June @ 00:00</span><span class="group-tag">Group F</span></div></li>
+            </ul>
+        </section>
+
+        <section id="denise_campbell" class="person-section">
+            <h2 class="person-name">Denise Campbell</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇵🇦 Panama</span>
+                <span class="team-badge">🇵🇹 Portugal</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇵🇹 Portugal vs 🇨🇩 DR Congo <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Wed 17 June @ 17:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇬🇭 Ghana vs 🇵🇦 Panama <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Thu 18 June @ 00:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇹 Portugal vs 🇺🇿 Uzbekistan <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Tue 23 June @ 17:00</span><span class="group-tag">Group K</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇦 Panama vs 🇭🇷 Croatia <span class="vs-tag">(Will Marshall)</span></div><div class="fixture-meta"><span>Wed 24 June @ 00:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇦 Panama vs 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Sat 27 June @ 22:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇴 Colombia vs 🇵🇹 Portugal <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Sun 28 June @ 00:30</span><span class="group-tag">Group K</span></div></li>
+            </ul>
+        </section>
+
+        <section id="dharmesh_odedra" class="person-section">
+            <h2 class="person-name">Dharmesh Odedra</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇮🇷 Iran</span>
+                <span class="team-badge">🇬🇭 Ghana</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇮🇷 Iran vs 🇳🇿 New Zealand <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Tue 16 June @ 02:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇬🇭 Ghana vs 🇵🇦 Panama <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Thu 18 June @ 00:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇪 Belgium vs 🇮🇷 Iran <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Sun 21 June @ 20:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England vs 🇬🇭 Ghana <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Tue 23 June @ 21:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇬 Egypt vs 🇮🇷 Iran <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Sat 27 June @ 04:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇭🇷 Croatia vs 🇬🇭 Ghana <span class="vs-tag">(Will Marshall)</span></div><div class="fixture-meta"><span>Sat 27 June @ 22:00</span><span class="group-tag">Group L</span></div></li>
+            </ul>
+        </section>
+
+        <section id="dilewar_ali" class="person-section">
+            <h2 class="person-name">Dilewar Ali</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇰🇷 South Korea</span>
+                <span class="team-badge">🇲🇦 Morocco</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇰🇷 South Korea vs 🇨🇿 Czechia <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Fri 12 June @ 03:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇷 Brazil vs 🇲🇦 Morocco <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Sat 13 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇲🇽 Mexico vs 🇰🇷 South Korea <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span>Fri 19 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland vs 🇲🇦 Morocco <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Fri 19 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇲🇦 Morocco vs 🇭🇹 Haiti <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Wed 24 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇿🇦 South Africa vs 🇰🇷 South Korea <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span>Thu 25 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+            </ul>
+        </section>
+
+        <section id="emer_dolan" class="person-section">
+            <h2 class="person-name">Emer Dolan</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇿🇦 South Africa</span>
+                <span class="team-badge">🇨🇦 Canada</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇲🇽 Mexico vs 🇿🇦 South Africa <span class="vs-tag">(Lola Nastri)</span></div><div class="fixture-meta"><span class="today-badge">⚡ TONIGHT</span><span>Thu 11 June @ 20:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇦 Canada vs 🇧🇦 Bosnia and Herzegovina <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Fri 12 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇿 Czechia vs 🇿🇦 South Africa <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Thu 18 June @ 17:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇦 Canada vs 🇶🇦 Qatar <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Thu 18 June @ 23:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇭 Switzerland vs 🇨🇦 Canada <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Wed 24 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇿🇦 South Africa vs 🇰🇷 South Korea <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Thu 25 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+            </ul>
+        </section>
+
+        <section id="harry_gardner" class="person-section">
+            <h2 class="person-name">Harry gardner</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇩🇪 Germany</span>
+                <span class="team-badge">🇪🇬 Egypt</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇩🇪 Germany vs 🇨🇼 Curacao <span class="vs-tag">(Leigh Wright)</span></div><div class="fixture-meta"><span>Sun 14 June @ 18:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇪 Belgium vs 🇪🇬 Egypt <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Mon 15 June @ 20:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇩🇪 Germany vs 🇨🇮 Cote d'ivoire <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Sat 20 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇿 New Zealand vs 🇪🇬 Egypt <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Mon 22 June @ 02:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇨 Ecuador vs 🇩🇪 Germany <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Thu 25 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇬 Egypt vs 🇮🇷 Iran <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Sat 27 June @ 04:00</span><span class="group-tag">Group G</span></div></li>
+            </ul>
+        </section>
+
+        <section id="jess_carpenter" class="person-section">
+            <h2 class="person-name">Jess Carpenter</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇶🇦 Qatar</span>
+                <span class="team-badge">🇳🇿 New Zealand</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇶🇦 Qatar vs 🇨🇭 Switzerland <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Sat 13 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇮🇷 Iran vs 🇳🇿 New Zealand <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Tue 16 June @ 02:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇦 Canada vs 🇶🇦 Qatar <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span>Thu 18 June @ 23:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇿 New Zealand vs 🇪🇬 Egypt <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Mon 22 June @ 02:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇦 Bosnia and Herzegovina vs 🇶🇦 Qatar <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Wed 24 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇿 New Zealand vs 🇧🇪 Belgium <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Sat 27 June @ 04:00</span><span class="group-tag">Group G</span></div></li>
+            </ul>
+        </section>
+
+        <section id="kirsty_mcguinness" class="person-section">
+            <h2 class="person-name">Kirsty Mcguinness</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇯🇴 Jordan</span>
+                <span class="team-badge">🇧🇷 Brazil</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇧🇷 Brazil vs 🇲🇦 Morocco <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Sat 13 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇹 Austria vs 🇯🇴 Jordan <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Wed 17 June @ 05:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇷 Brazil vs 🇭🇹 Haiti <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Sat 20 June @ 02:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇯🇴 Jordan vs 🇩🇿 Algeria <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Tue 23 June @ 04:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland vs 🇧🇷 Brazil <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Wed 24 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇯🇴 Jordan vs 🇦🇷 Argentina <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Sun 28 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+            </ul>
+        </section>
+
+        <section id="leigh_wright" class="person-section">
+            <h2 class="person-name">Leigh Wright</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇨🇼 Curacao</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇩🇪 Germany vs 🇨🇼 Curacao <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Sun 14 June @ 18:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇨 Ecuador vs 🇨🇼 Curacao <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Sun 21 June @ 00:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇼 Curacao vs 🇨🇮 Cote d'ivoire <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Thu 25 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+            </ul>
+        </section>
+
+        <section id="lola_nastri" class="person-section">
+            <h2 class="person-name">Lola Nastri</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇲🇽 Mexico</span>
+                <span class="team-badge">🇹🇷 Turkey</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇲🇽 Mexico vs 🇿🇦 South Africa <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span class="today-badge">⚡ TONIGHT</span><span>Thu 11 June @ 20:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇺 Australia vs 🇹🇷 Turkey <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Sun 14 June @ 05:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇲🇽 Mexico vs 🇰🇷 South Korea <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Fri 19 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇷 Turkey vs 🇵🇾 Paraguay <span class="vs-tag">(Anne Folan)</span></div><div class="fixture-meta"><span>Sat 20 June @ 05:00</span><span class="group-tag">Group D</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇿 Czechia vs 🇲🇽 Mexico <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Thu 25 June @ 02:00</span><span class="group-tag">Group A</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇷 Turkey vs 🇺🇸 USA <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Fri 26 June @ 03:00</span><span class="group-tag">Group D</span></div></li>
+            </ul>
+        </section>
+
+        <section id="megan_cetera" class="person-section">
+            <h2 class="person-name">Megan Cetera</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇫🇷 France</span>
+                <span class="team-badge">🇧🇦 Bosnia and Herzegovina</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇨🇦 Canada vs 🇧🇦 Bosnia and Herzegovina <span class="vs-tag">(Emer Dolan)</span></div><div class="fixture-meta"><span>Fri 12 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇫🇷 France vs 🇸🇳 Senegal <span class="vs-tag">(Zara Ahmed)</span></div><div class="fixture-meta"><span>Tue 16 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇭 Switzerland vs 🇧🇦 Bosnia and Herzegovina <span class="vs-tag">(Aaqib Hussain)</span></div><div class="fixture-meta"><span>Thu 18 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇫🇷 France vs 🇮🇶 Iraq <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Mon 22 June @ 22:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇦 Bosnia and Herzegovina vs 🇶🇦 Qatar <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Wed 24 June @ 20:00</span><span class="group-tag">Group B</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇴 Norway vs 🇫🇷 France <span class="vs-tag">(Zara Ahmed)</span></div><div class="fixture-meta"><span>Fri 26 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+            </ul>
+        </section>
+
+        <section id="nadine_eggleton" class="person-section">
+            <h2 class="person-name">Nadine Eggleton</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇩🇿 Algeria</span>
+                <span class="team-badge">🇨🇻 Cape Verde</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇪🇸 Spain vs 🇨🇻 Cape Verde <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Mon 15 June @ 17:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇷 Argentina vs 🇩🇿 Algeria <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Wed 17 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇺🇾 Uruguay vs 🇨🇻 Cape Verde <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Sun 21 June @ 23:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇯🇴 Jordan vs 🇩🇿 Algeria <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Tue 23 June @ 04:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇻 Cape Verde vs 🇸🇦 Saudi Arabia <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Sat 27 June @ 01:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇩🇿 Algeria vs 🇦🇹 Austria <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Sun 28 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+            </ul>
+        </section>
+
+        <section id="neenu_aruldas" class="person-section">
+            <h2 class="person-name">Neenu Aruldas</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇯🇵 Japan</span>
+                <span class="team-badge">🇦🇹 Austria</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇳🇱 Netherlands vs 🇯🇵 Japan <span class="vs-tag">(Ren Patel)</span></div><div class="fixture-meta"><span>Sun 14 June @ 21:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇹 Austria vs 🇯🇴 Jordan <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Wed 17 June @ 05:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇳 Tunisia vs 🇯🇵 Japan <span class="vs-tag">(Ren Patel)</span></div><div class="fixture-meta"><span>Sun 21 June @ 04:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇦🇷 Argentina vs 🇦🇹 Austria <span class="vs-tag">(Aaron Ames)</span></div><div class="fixture-meta"><span>Mon 22 June @ 18:00</span><span class="group-tag">Group J</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇯🇵 Japan vs 🇸🇪 Sweden <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Fri 26 June @ 00:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇩🇿 Algeria vs 🇦🇹 Austria <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Sun 28 June @ 02:00</span><span class="group-tag">Group J</span></div></li>
+            </ul>
+        </section>
+
+        <section id="nia_seenan" class="person-section">
+            <h2 class="person-name">Nia Seenan</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇧🇪 Belgium</span>
+                <span class="team-badge">🏴%󠁢󠁳󠁣󠁴󠁿 Scotland</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇭🇹 Haiti vs 🏴%󠁢󠁳󠁣󠁴󠁿 Scotland <span class="vs-tag">(Tui Pirie)</span></div><div class="fixture-meta"><span>Sun 14 June @ 02:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇪 Belgium vs 🇪🇬 Egypt <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Mon 15 June @ 20:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴%󠁢󠁳󠁣󠁴󠁿 Scotland vs 🇲🇦 Morocco <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Fri 19 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇪 Belgium vs 🇮🇷 Iran <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Sun 21 June @ 20:00</span><span class="group-tag">Group G</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴%󠁢󠁳󠁣󠁴󠁿 Scotland vs 🇧🇷 Brazil <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Wed 24 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇿 New Zealand vs 🇧🇪 Belgium <span class="vs-tag">(Jess Carpenter)</span></div><div class="fixture-meta"><span>Sat 27 June @ 04:00</span><span class="group-tag">Group G</span></div></li>
+            </ul>
+        </section>
+
+        <section id="ren_patel" class="person-section">
+            <h2 class="person-name">Ren Patel</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇹🇳 Tunisia</span>
+                <span class="team-badge">🇳🇱 Netherlands</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇳🇱 Netherlands vs 🇯🇵 Japan <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Sun 14 June @ 21:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇪 Sweden vs 🇹🇳 Tunisia <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Mon 15 June @ 03:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇱 Netherlands vs 🇸🇪 Sweden <span class="vs-tag">(Deji Odulana)</span></div><div class="fixture-meta"><span>Sat 20 June @ 18:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇳 Tunisia vs 🇯🇵 Japan <span class="vs-tag">(Neenu Aruldas)</span></div><div class="fixture-meta"><span>Sun 21 June @ 04:00</span><span class="group-tag">Group F</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇹🇳 Tunisia vs 🇳🇱 Netherlands <span class="vs-tag">(Ren Patel)</span></div><div class="fixture-meta"><span>Fri 26 June @ 00:00</span><span class="group-tag">Group F</span></div></li>
+            </ul>
+        </section>
+
+        <section id="sara_chipperton" class="person-section">
+            <h2 class="person-name">Sara Chipperton</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇪🇨 Ecuador</span>
+                <span class="team-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇨🇮 Cote d'ivoire vs 🇪🇨 Ecuador <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Mon 15 June @ 00:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴%󠁢󠁥󠁮󠁧󠁿 England vs 🇭🇷 Croatia <span class="vs-tag">(Will Marshall)</span></div><div class="fixture-meta"><span>Wed 17 June @ 20:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇨 Ecuador vs 🇨🇼 Curacao <span class="vs-tag">(Leigh Wright)</span></div><div class="fixture-meta"><span>Sun 21 June @ 00:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🏴%󠁢󠁥󠁮󠁧󠁿 England vs 🇬🇭 Ghana <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Tue 23 June @ 21:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇨 Ecuador vs 🇩🇪 Germany <span class="vs-tag">(Harry gardner)</span></div><div class="fixture-meta"><span>Thu 25 June @ 21:00</span><span class="group-tag">Group E</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇦 Panama vs 🏴%󠁢󠁥󠁮󠁧󠁿 England <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Sat 27 June @ 22:00</span><span class="group-tag">Group L</span></div></li>
+            </ul>
+        </section>
+
+        <section id="tui_pirie" class="person-section">
+            <h2 class="person-name">Tui Pirie</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇭🇹 Haiti</span>
+                <span class="team-badge">🇸🇦 Saudi Arabia</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇭🇹 Haiti vs 🏴%󠁢󠁳󠁣󠁴󠁿 Scotland <span class="vs-tag">(Nia Seenan)</span></div><div class="fixture-meta"><span>Sun 14 June @ 02:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇦 Saudi Arabia vs 🇺🇾 Uruguay <span class="vs-tag">(Alex Bacon)</span></div><div class="fixture-meta"><span>Mon 15 June @ 23:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇧🇷 Brazil vs 🇭🇹 Haiti <span class="vs-tag">(Kirsty Mcguinness)</span></div><div class="fixture-meta"><span>Sat 20 June @ 02:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇪🇸 Spain vs 🇸🇦 Saudi Arabia <span class="vs-tag">(Chris Amey)</span></div><div class="fixture-meta"><span>Sun 21 June @ 17:00</span><span class="group-tag">Group H</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇲🇦 Morocco vs 🇭🇹 Haiti <span class="vs-tag">(Dilewar Ali)</span></div><div class="fixture-meta"><span>Wed 24 June @ 23:00</span><span class="group-tag">Group C</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇨🇻 Cape Verde vs 🇸🇦 Saudi Arabia <span class="vs-tag">(Nadine Eggleton)</span></div><div class="fixture-meta"><span>Sat 27 June @ 01:00</span><span class="group-tag">Group H</span></div></li>
+            </ul>
+        </section>
+
+        <section id="will_marshall" class="person-section">
+            <h2 class="person-name">Will Marshall</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇭🇷 Croatia</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🏴%󠁢󠁥󠁮󠁧󠁿 England vs 🇭🇷 Croatia <span class="vs-tag">(Sara Chipperton)</span></div><div class="fixture-meta"><span>Wed 17 June @ 20:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇵🇦 Panama vs 🇭🇷 Croatia <span class="vs-tag">(Denise Campbell)</span></div><div class="fixture-meta"><span>Wed 24 June @ 00:00</span><span class="group-tag">Group L</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇭🇷 Croatia vs 🇬🇭 Ghana <span class="vs-tag">(Dharmesh Odedra)</span></div><div class="fixture-meta"><span>Sat 27 June @ 22:00</span><span class="group-tag">Group L</span></div></li>
+            </ul>
+        </section>
+
+        <section id="zara_ahmed" class="person-section">
+            <h2 class="person-name">Zara Ahmed</h2>
+            <div class="teams-badge-container">
+                <span class="team-badge">🇳🇴 Norway</span>
+                <span class="team-badge">🇸🇳 Senegal</span>
+            </div>
+            <ul class="fixture-list">
+                <li class="fixture-item"><div class="fixture-teams">🇫🇷 France vs 🇸🇳 Senegal <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Tue 16 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇮🇶 Iraq vs 🇳🇴 Norway <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Tue 16 June @ 23:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇴 Norway vs 🇸🇳 Senegal <span class="vs-tag">(Zara Ahmed)</span></div><div class="fixture-meta"><span>Tue 23 June @ 01:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇳🇴 Norway vs 🇫🇷 France <span class="vs-tag">(Megan Cetera)</span></div><div class="fixture-meta"><span>Fri 26 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+                <li class="fixture-item"><div class="fixture-teams">🇸🇳 Senegal vs 🇮🇶 Iraq <span class="vs-tag">(Anita Quest-Powell)</span></div><div class="fixture-meta"><span>Fri 26 June @ 20:00</span><span class="group-tag">Group I</span></div></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <script>
+        function filterSelection(id) {
+            var sections = document.getElementsByClassName("person-section");
+            var buttons = document.getElementsByClassName("nav-btn");
+            
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+                if (buttons[i].getAttribute("onclick").includes(id)) {
+                    buttons[i].classList.add("active");
+                }
+            }
+
+            for (var i = 0; i < sections.length; i++) {
+                if (id === "all") {
+                    sections[i].style.display = "block";
+                } else {
+                    if (sections[i].id === id) {
+                        sections[i].style.display = "block";
+                    } else {
+                        sections[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
